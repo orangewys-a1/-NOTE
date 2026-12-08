@@ -336,7 +336,7 @@
 
     async function loadExhibitions() {
       try {
-        const res = await fetch("./data/exhibitions.json", { cache: "no-store" });
+        const res = await fetch("./art/exhibitions.json", { cache: "no-store" });
         if (!res.ok) throw new Error("데이터 파일을 불러오지 못했습니다.");
         const data = await res.json();
         exhibitions = Array.isArray(data) ? data : [];
@@ -344,8 +344,8 @@
       } catch (err) {
         grid.innerHTML = `
           <div class="status-box">
-            전시 목록(<code>data/exhibitions.json</code>)을 불러오지 못했습니다.<br />
-            <code>data/exhibitions.json</code> 파일 위치와 JSON 문법, GitHub Pages 배포 주소를 확인해 주세요.
+            전시 목록(<code>./art/exhibitions.json</code>)을 불러오지 못했습니다.<br />
+            <code>art/exhibitions.json</code> 파일 위치와 JSON 문법, GitHub Pages 배포 주소를 확인해 주세요.
           </div>
         `;
       }
