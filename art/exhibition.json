@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "title": "온라인 전시 링크 (FlipHTML5)",
+    "author": "전시 리셉션",
+    "category": "3D 공간",
+    "platform": "FlipHTML5",
+    "description": "클릭하여 3D 온라인 전시 페이지로 바로 연결됩니다.",
+    "url": "https://e.fliphtml5.com/yessuru/zmtm/index.html",
+    "thumbnail": ""
+  },
+  {
+    "id": 2,
+    "title": "2026 AI·SW 전시 패들렛 보드",
+    "author": "전시 리셉션",
+    "category": "인터랙티브",
+    "platform": "Padlet",
+    "description": "클릭하여 2026 AI·SW 패들렛 보드로 바로 이동합니다.",
+    "url": "https://padlet.com/orangewys2/2026-ai-sw_-106wl539a5lbppuq",
+    "thumbnail": ""
+  }
+]
