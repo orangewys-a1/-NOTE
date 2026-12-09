@@ -55,13 +55,26 @@
     h1 {
       font-size: clamp(1.5rem, 3vw, 2.2rem);
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       color: var(--text);
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.96rem;
+    .instructor-role {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: rgba(13, 148, 136, 0.1);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .slogan {
+      color: var(--text);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      font-weight: 600;
     }
 
     .controls {
@@ -304,9 +317,8 @@
   <div class="container">
     <header class="hero">
       <h1>👩🏻‍💻 예슬쌤 NOTE_:)</h1>
-      <p class="subtitle">
-        제공된 전시 및 외부게시판 링크를 클릭해 바로 연결하고 둘러볼 수 있는 공간입니다.
-      </p>
+      <div class="instructor-role">SW AI 강사</div>
+      <p class="slogan">생각하는 모든 상상이 현실이 되는 멋진 코딩 교육 Let's GO!</p>
     </header>
 
     <section class="controls" aria-label="게시물 필터 및 검색">
@@ -377,7 +389,7 @@
 
     const greetings = [
       "안녕! 반가워요 :)",
-      "오늘도 즐거운 코딩·전시!",
+      "상상이 현실이 되는 시간, Let's GO!",
       "링크 눌러서 구경해 보세요!",
       "예슬쌤 NOTE에 오신 걸 환영해요!"
     ];
