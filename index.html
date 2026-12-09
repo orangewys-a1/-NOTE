@@ -6,14 +6,16 @@
   <title>예슬쌤 NOTE · 전시 리셉션 게시판</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --surface: #171a24;
-      --surface-2: #1f2433;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent: #6ee7b7;
-      --accent-2: #60a5fa;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --tag-bg: #e0f2fe;
+      --tag-text: #0369a1;
+      --border: rgba(15, 23, 42, 0.1);
     }
 
     * {
@@ -36,20 +38,22 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(110, 231, 183, 0.12), rgba(96, 165, 250, 0.12));
+      background: linear-gradient(135deg, #ffffff 0%, #e6f7f5 55%, #e8f1ff 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 32px 28px;
       margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
     }
 
     .badge {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent);
-      background: rgba(110, 231, 183, 0.12);
-      border: 1px solid rgba(110, 231, 183, 0.3);
+      letter-spacing: 0.04em;
+      color: var(--accent-hover);
+      background: rgba(13, 148, 136, 0.12);
+      border: 1px solid rgba(13, 148, 136, 0.28);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -59,6 +63,7 @@
       font-size: clamp(1.5rem, 3vw, 2.2rem);
       font-weight: 800;
       margin-bottom: 8px;
+      color: var(--text);
     }
 
     .subtitle {
@@ -91,12 +96,13 @@
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
 
     .filter-btn.active,
     .filter-btn:hover {
       background: var(--text);
-      color: var(--bg);
+      color: #ffffff;
       border-color: var(--text);
     }
 
@@ -109,6 +115,7 @@
       font-size: 0.9rem;
       min-width: 240px;
       outline: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
 
     .search-input:focus {
@@ -130,12 +137,14 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: rgba(110, 231, 183, 0.45);
+      border-color: rgba(13, 148, 136, 0.45);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
     .card-top {
@@ -149,8 +158,8 @@
     .tag {
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--accent-2);
-      background: rgba(96, 165, 250, 0.14);
+      color: var(--tag-text);
+      background: var(--tag-bg);
       padding: 3px 9px;
       border-radius: 999px;
     }
@@ -164,6 +173,7 @@
       font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 8px;
+      color: var(--text);
     }
 
     .desc {
@@ -187,18 +197,20 @@
     }
 
     .visit-link {
+      margin-left: auto;
       text-decoration: none;
       background: var(--accent);
-      color: #09110e;
+      color: #ffffff;
       font-weight: 700;
       font-size: 0.86rem;
       padding: 8px 14px;
       border-radius: 10px;
       white-space: nowrap;
+      transition: background 0.15s ease;
     }
 
     .visit-link:hover {
-      filter: brightness(1.05);
+      background: var(--accent-hover);
     }
 
     .empty {
@@ -218,7 +230,7 @@
       <span class="badge">EXHIBITION RECEPTION</span>
       <h1>예슬쌤 NOTE · 전시 리셉션 게시판</h1>
       <p class="subtitle">
-        제공된 전시 링크를 클릭해 바로 연결하고 둘러볼 수 있는 리셉션 게시판입니다.
+        제공된 전시 및 외부게시판 링크를 클릭해 바로 연결하고 둘러볼 수 있는 리셉션 게시판입니다.
       </p>
     </header>
 
@@ -226,7 +238,7 @@
       <div class="filters" id="filterBar">
         <button class="filter-btn active" data-category="전체">전체</button>
         <button class="filter-btn" data-category="3D 전시">3D 전시</button>
-        <button class="filter-btn" data-category="링크 연결">링크 연결</button>
+        <button class="filter-btn" data-category="외부게시판">외부게시판</button>
       </div>
       <input
         type="search"
@@ -248,9 +260,18 @@
         title: "온라인 전시 링크 바로가기",
         author: "전시 리셉션",
         category: "3D 전시",
-        platform: "FlipHTML5",
+        platform: "",
         description: "클릭하여 전시 페이지로 바로 연결됩니다.",
         url: "https://e.fliphtml5.com/yessuru/zmtm/index.html"
+      },
+      {
+        id: 2,
+        title: "2026 AI/SW_바이브코딩 교육",
+        author: "전시 리셉션",
+        category: "외부게시판",
+        platform: "Padlet",
+        description: "클릭하여 2026 AI/SW_바이브코딩 교육 패들렛 보드로 바로 이동합니다.",
+        url: "https://padlet.com/orangewys2/2026-ai-sw_-106wl539a5lbppuq"
       }
     ];
 
@@ -290,31 +311,35 @@
       }
 
       grid.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <span class="tag">${escapeHtml(item.category || "링크 연결")}</span>
-                <span class="author">${escapeHtml(item.author || "게시물")}</span>
+        .map((item) => {
+          const platformHtml = item.platform
+            ? `<span class="platform">${escapeHtml(item.platform)}</span>`
+            : "";
+
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span class="tag">${escapeHtml(item.category || "외부게시판")}</span>
+                  <span class="author">${escapeHtml(item.author || "게시물")}</span>
+                </div>
+                <h2 class="title">${escapeHtml(item.title || "제목 없음")}</h2>
+                <p class="desc">${escapeHtml(item.description || "")}</p>
               </div>
-              <h2 class="title">${escapeHtml(item.title || "제목 없음")}</h2>
-              <p class="desc">${escapeHtml(item.description || "")}</p>
-            </div>
-            <div class="card-footer">
-              <span class="platform">${escapeHtml(item.platform || "Link")}</span>
-              <a
-                class="visit-link"
-                href="${escapeHtml(item.url || "#")}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                바로 연결 ↗
-              </a>
-            </div>
-          </article>
-        `
-        )
+              <div class="card-footer">
+                ${platformHtml}
+                <a
+                  class="visit-link"
+                  href="${escapeHtml(item.url || "#")}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  바로 연결 ↗
+                </a>
+              </div>
+            </article>
+          `;
+        })
         .join("");
     }
 
