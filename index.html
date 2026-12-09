@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>예슬쌤 NOTE · 3D 온라인 전시 리셉션</title>
+  <title>예슬쌤 NOTE · 전시 리셉션 게시판</title>
   <style>
     :root {
       --bg: #0f1117;
       --surface: #171a24;
+      --surface-2: #1f2433;
       --text: #f3f5f8;
       --muted: #9aa3b2;
       --accent: #6ee7b7;
@@ -124,10 +125,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      overflow: hidden;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 18px;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
@@ -136,30 +138,12 @@
       border-color: rgba(110, 231, 183, 0.45);
     }
 
-    .thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-      background: #111520;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-      justify-content: space-between;
-    }
-
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .tag {
@@ -179,21 +163,22 @@
     .title {
       font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .desc {
       font-size: 0.9rem;
       color: var(--muted);
+      word-break: break-word;
     }
 
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
-      gap: 8px;
+      gap: 10px;
     }
 
     .platform {
@@ -207,12 +192,16 @@
       color: #09110e;
       font-weight: 700;
       font-size: 0.86rem;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 10px;
       white-space: nowrap;
     }
 
-    .status-box {
+    .visit-link:hover {
+      filter: brightness(1.05);
+    }
+
+    .empty {
       grid-column: 1 / -1;
       text-align: center;
       padding: 44px 20px;
@@ -227,41 +216,50 @@
   <div class="container">
     <header class="hero">
       <span class="badge">EXHIBITION RECEPTION</span>
-      <h1>예슬쌤 NOTE · 3D 온라인 전시 리셉션</h1>
+      <h1>예슬쌤 NOTE · 전시 리셉션 게시판</h1>
       <p class="subtitle">
-        학생들이 제작한 3D 온라인 전시 링크와 대표 이미지를 모아 연결하는 리셉션 게시판입니다.
+        제공된 전시 링크를 클릭해 바로 연결하고 둘러볼 수 있는 리셉션 게시판입니다.
       </p>
     </header>
 
-    <section class="controls" aria-label="전시 필터 및 검색">
+    <section class="controls" aria-label="게시물 필터 및 검색">
       <div class="filters" id="filterBar">
         <button class="filter-btn active" data-category="전체">전체</button>
-        <button class="filter-btn" data-category="3D 공간">3D 공간</button>
-        <button class="filter-btn" data-category="인터랙티브">인터랙티브</button>
-        <button class="filter-btn" data-category="메타버스">메타버스</button>
+        <button class="filter-btn" data-category="3D 전시">3D 전시</button>
+        <button class="filter-btn" data-category="링크 연결">링크 연결</button>
       </div>
       <input
         type="search"
         id="searchInput"
         class="search-input"
-        placeholder="작품명 또는 학생 이름 검색..."
-        aria-label="작품명 또는 학생 이름 검색"
+        placeholder="제목 또는 설명 검색..."
+        aria-label="제목 또는 설명 검색"
       />
     </section>
 
-    <main class="grid" id="exhibitionGrid">
-      <div class="status-box">전시 목록을 불러오는 중입니다...</div>
-    </main>
+    <main class="grid" id="boardGrid"></main>
   </div>
 
   <script>
-    let exhibitions = [];
-    let selectedCategory = "전체";
-    let searchQuery = "";
+    // 새 링크를 주실 때마다 아래 POSTS 배열 안에 { ... } 항목을 추가하면 카드가 생깁니다.
+    const POSTS = [
+      {
+        id: 1,
+        title: "온라인 전시 링크 바로가기",
+        author: "전시 리셉션",
+        category: "3D 전시",
+        platform: "FlipHTML5",
+        description: "클릭하여 전시 페이지로 바로 연결됩니다.",
+        url: "https://e.fliphtml5.com/yessuru/zmtm/index.html"
+      }
+    ];
 
-    const grid = document.getElementById("exhibitionGrid");
+    const grid = document.getElementById("boardGrid");
     const filterBar = document.getElementById("filterBar");
     const searchInput = document.getElementById("searchInput");
+
+    let selectedCategory = "전체";
+    let searchQuery = "";
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -271,84 +269,53 @@
         .replace(/"/g, "&quot;");
     }
 
-    function resolveThumbnail(thumb) {
-      if (!thumb) return "";
-      if (/^https?:\/\//i.test(thumb) || thumb.startsWith("./") || thumb.startsWith("/")) {
-        return thumb;
-      }
-      return `./assets/${thumb.replace(/^\/+/, "")}`;
-    }
-
     function render() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = exhibitions.filter((item) => {
+
+      const filtered = POSTS.filter((item) => {
         const matchesCat =
           selectedCategory === "전체" || item.category === selectedCategory;
         const matchesText =
           !q ||
           (item.title || "").toLowerCase().includes(q) ||
           (item.author || "").toLowerCase().includes(q) ||
-          (item.description || "").toLowerCase().includes(q);
+          (item.description || "").toLowerCase().includes(q) ||
+          (item.url || "").toLowerCase().includes(q);
         return matchesCat && matchesText;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="status-box">조건에 맞는 전시 링크가 없습니다.</div>`;
+        grid.innerHTML = `<div class="empty">조건에 맞는 게시물이 없습니다.</div>`;
         return;
       }
 
       grid.innerHTML = filtered
-        .map((item) => {
-          const thumbSrc = resolveThumbnail(item.thumbnail);
-          const thumbHtml = thumbSrc
-            ? `<img class="thumb" src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(item.title || "전시 썸네일")}" loading="lazy" onerror="this.style.display='none'" />`
-            : "";
-
-          return `
-            <article class="card">
-              ${thumbHtml}
-              <div class="card-body">
-                <div>
-                  <div class="card-top">
-                    <span class="tag">${escapeHtml(item.category || "전시")}</span>
-                    <span class="author">${escapeHtml(item.author || "참여자")}</span>
-                  </div>
-                  <h2 class="title">${escapeHtml(item.title || "제목 없음")}</h2>
-                  <p class="desc">${escapeHtml(item.description || "")}</p>
-                </div>
-                <div class="card-footer">
-                  <span class="platform">${escapeHtml(item.platform || "3D Link")}</span>
-                  <a
-                    class="visit-link"
-                    href="${escapeHtml(item.url || "#")}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    전시 입장 ↗
-                  </a>
-                </div>
+        .map(
+          (item) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="tag">${escapeHtml(item.category || "링크 연결")}</span>
+                <span class="author">${escapeHtml(item.author || "게시물")}</span>
               </div>
-            </article>
-          `;
-        })
+              <h2 class="title">${escapeHtml(item.title || "제목 없음")}</h2>
+              <p class="desc">${escapeHtml(item.description || "")}</p>
+            </div>
+            <div class="card-footer">
+              <span class="platform">${escapeHtml(item.platform || "Link")}</span>
+              <a
+                class="visit-link"
+                href="${escapeHtml(item.url || "#")}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                바로 연결 ↗
+              </a>
+            </div>
+          </article>
+        `
+        )
         .join("");
-    }
-
-    async function loadExhibitions() {
-      try {
-        const res = await fetch("./art/exhibitions.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("데이터 파일을 불러오지 못했습니다.");
-        const data = await res.json();
-        exhibitions = Array.isArray(data) ? data : [];
-        render();
-      } catch (err) {
-        grid.innerHTML = `
-          <div class="status-box">
-            전시 목록(<code>./art/exhibitions.json</code>)을 불러오지 못했습니다.<br />
-            <code>art/exhibitions.json</code> 파일 위치와 JSON 문법, GitHub Pages 배포 주소를 확인해 주세요.
-          </div>
-        `;
-      }
     }
 
     filterBar.addEventListener("click", (e) => {
@@ -367,7 +334,7 @@
       render();
     });
 
-    loadExhibitions();
+    render();
   </script>
 </body>
 </html>
